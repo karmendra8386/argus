@@ -3,12 +3,25 @@
 [![PyPI version](https://img.shields.io/pypi/v/argus-gateway.svg)](https://pypi.org/project/argus-gateway/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/argus-gateway.svg)](https://pypi.org/project/argus-gateway/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23427027-blue)](https://doi.org/10.5281/zenodo.23427027)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 An OpenAI-compatible gateway that enforces security policy before a model
 sees your data. Argus ships native OpenAI and Anthropic provider adapters,
 and its generic adapter can sit in front of OpenAI-shaped endpoints such as
 vLLM and Ollama. Bedrock, Gemini, and Mistral adapters are roadmap items,
 not part of the current release.
+
+For teams putting LLM calls behind one policy point: platform and
+security engineers who need secrets blocked, PII redacted, and every
+decision audited before traffic reaches a provider — without changing
+application code beyond the base URL.
+
+Measured on the frozen [Argus-Bench](https://doi.org/10.5281/zenodo.23877366)
+corpus (264 cases; judge = local Qwen2.5-0.5B, Nov 2026), the default
+auto profile detected 155/204 attacks (76.0%, 147 blocked) — at a real
+cost: 34/60 benign cases flagged (56.7%) and 28 blocked. The
+patterns-only v1 baseline detected 15/204 (7.4%). Full profile table
+below.
 
 Every request passes through the policy engine on the way in and on the way
 out. Cost intelligence (tiered routing, graceful budgets, per-task
